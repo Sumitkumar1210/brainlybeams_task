@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tasks by Status</title>
+</head>
+<body>
+    <h1>Tasks Grouped by Status</h1>
+    {% for status, tasks in grouped_tasks.items %}
+        <h2>{{ status }}</h2>
+        <ul>
+        {% for task in tasks %}
+            <li>{{ task.title }}</li>
+        {% empty %}
+            <li>No tasks in this status.</li>
+        {% endfor %}
+        </ul>
+    {% endfor %}
+</body>
+</html>
